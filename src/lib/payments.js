@@ -15,24 +15,14 @@ export async function startPayment(kind, id) {
   const user = auth.currentUser
   if (!user) throw new Error('auth')
   const token = await user.getIdToken()
-  const res = await fetch('/api/payfast-create', {
+  const res = await fetch('/api/ikhokha-create', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
     body: JSON.stringify({ kind, id }),
   })
   const data = await res.json().catch(() => ({}))
   if (!res.ok) throw new Error(data.error || 'server')
+  if (!data.url) throw new Error('server')
 
-  const form = document.createElement('form')
-  form.method = 'POST'
-  form.action = data.action
-  data.fields.forEach(([name, value]) => {
-    const input = document.createElement('input')
-    input.type = 'hidden'
-    input.name = name
-    input.value = value
-    form.appendChild(input)
-  })
-  document.body.appendChild(form)
-  form.submit()
+  window.location.href = data.url
 }
