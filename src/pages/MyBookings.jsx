@@ -290,7 +290,7 @@ function BookingCard({ booking: b, feedback, user }) {
         <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
           {b.status === 'confirmed' && !paid && (
             <button disabled={paying} onClick={pay} className={`${btnPrimary} w-full sm:w-auto`}>
-              {paying ? 'Opening PayFast…' : `Pay now · ${formatZAR(b.priceCents)}`}
+              {paying ? 'Opening iKhokha…' : `Pay now · ${formatZAR(b.priceCents)}`}
             </button>
           )}
           {canCancel && (

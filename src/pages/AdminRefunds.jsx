@@ -44,7 +44,7 @@ export default function AdminRefunds() {
   async function act(r, action) {
     const prompt =
       action === 'refund'
-        ? 'Only continue once you have refunded this payment in your PayFast dashboard. Note for the customer (optional):'
+        ? 'Only continue once you have refunded this payment in your iKhokha dashboard. Note for the customer (optional):'
         : 'Decline this refund request. Note for the customer (optional):'
     const note = window.prompt(prompt)
     if (note === null) return
@@ -93,7 +93,7 @@ export default function AdminRefunds() {
 
       <main className="mx-auto max-w-4xl px-5 pb-16 pt-6 sm:px-8 sm:pt-8">
         <p className="mb-6 rounded-2xl border border-gold/50 border-l-4 border-l-gold bg-white p-4 text-sm leading-relaxed sm:p-5">
-          To refund: find the payment in your PayFast dashboard using the PayFast payment ID shown
+          To refund: find the payment in your iKhokha dashboard using the iKhokha payment ID shown
           below and refund it there, then press Mark as refunded. That cancels an unshipped booking or
           order, returns stock for an unshipped order, and removes the sale from the supplier’s balance.
         </p>
@@ -158,8 +158,8 @@ export default function AdminRefunds() {
                 <Detail label="Customer" value={[r.buyerName, r.buyerEmail].filter(Boolean).join(' · ')} breakAll />
                 <Detail label="Supplier" value={r.sellerName} />
                 <Detail label="Requested" value={r.createdAt ? new Date(r.createdAt).toLocaleDateString('en-ZA') : ''} />
-                <Detail label="PayFast payment ID" value={r.pfPaymentId} breakAll />
-                <Detail label="PayFast fee" value={r.feeCents ? formatZAR(r.feeCents) : ''} />
+                <Detail label="iKhokha payment ID" value={r.pfPaymentId} breakAll />
+                <Detail label="iKhokha fee" value={r.feeCents ? formatZAR(r.feeCents) : ''} />
               </dl>
 
               <div className="mt-4 rounded-xl border-l-4 border-gold bg-cream px-4 py-3">

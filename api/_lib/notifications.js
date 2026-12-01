@@ -65,8 +65,8 @@ function messages({ kind, event, item, actor, supplierTo, adminTo }) {
           heading: `Your ${noun} request is with ${sellerName}`,
           lines: [
             isBooking
-              ? 'No payment is taken now. When the supplier accepts, we will email you and you can pay securely through PayFast.'
-              : 'No payment is taken now. When the supplier accepts, we will email you the final total including delivery, and you can pay securely through PayFast.',
+              ? 'No payment is taken now. When the supplier accepts, we will email you and you can pay securely through iKhokha.'
+              : 'No payment is taken now. When the supplier accepts, we will email you the final total including delivery, and you can pay securely through iKhokha.',
           ],
           details,
           button: { label: isBooking ? 'View my bookings' : 'View my orders', url: buyerLink },
@@ -81,8 +81,8 @@ function messages({ kind, event, item, actor, supplierTo, adminTo }) {
           heading: `Your ${noun} was accepted`,
           lines: [
             hasDelivery
-              ? `${sellerName} has accepted your order. The total below includes delivery. To go ahead, please pay securely through PayFast.`
-              : `${sellerName} has accepted your ${noun}. To go ahead, please pay securely through PayFast.`,
+              ? `${sellerName} has accepted your order. The total below includes delivery. To go ahead, please pay securely through iKhokha.`
+              : `${sellerName} has accepted your ${noun}. To go ahead, please pay securely through iKhokha.`,
           ],
           details,
           button: { label: 'Pay now', url: buyerLink },
@@ -133,7 +133,7 @@ function messages({ kind, event, item, actor, supplierTo, adminTo }) {
           subject: `Payment received: ${title}`,
           heading: 'Payment received',
           lines: [
-            `Thank you. PayFast has confirmed your payment to ${sellerName}.`,
+            `Thank you. iKhokha has confirmed your payment to ${sellerName}.`,
             isBooking
               ? 'The supplier will provide your service as arranged.'
               : 'The supplier will now prepare your order and let you know when it ships.',

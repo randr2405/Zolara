@@ -39,7 +39,7 @@ const ring = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring
 
 const TRUST = [
   ['Pay after they accept', 'Nothing is charged until the supplier confirms.', 'check'],
-  ['Secure PayFast checkout', 'We never see or store your card details.', 'lock'],
+  ['Secure iKhokha checkout', 'We never see or store your card details.', 'lock'],
   ['Reviewed suppliers', 'Every business is checked before going live.', 'shield'],
   ['Local, every time', 'South African businesses only.', 'pin'],
 ]

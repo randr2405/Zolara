@@ -317,7 +317,7 @@ function OrderCard({ order: o, feedback, user }) {
         <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
           {o.status === 'confirmed' && !paid && (
             <button disabled={paying} onClick={pay} className={`${btnPrimary} w-full sm:w-auto`}>
-              {paying ? 'Opening PayFast…' : `Pay now · ${formatZAR(orderTotal(o))}`}
+              {paying ? 'Opening iKhokha…' : `Pay now · ${formatZAR(orderTotal(o))}`}
             </button>
           )}
           {canCancel && (

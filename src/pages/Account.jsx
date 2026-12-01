@@ -118,7 +118,7 @@ function YourData({ user, profile }) {
         .sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0))
       const header = [
         'Date', 'Item', 'Type', seller ? 'Customer paid (R)' : 'Amount (R)',
-        ...(seller ? ['PayFast fee (R)'] : []), 'Status',
+        ...(seller ? ['iKhokha fee (R)'] : []), 'Status',
       ]
       const lines = rows.map((p) => [
         (p.paidAt || p.createdAt)?.toDate?.().toISOString().slice(0, 10) || '',

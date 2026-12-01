@@ -5,7 +5,7 @@ import AuthLayout, { Field, PasswordInput, field } from '../components/AuthLayou
 
 const POINTS = [
   ['Pay after they accept', 'Nothing is charged until the supplier confirms.'],
-  ['Secure PayFast checkout', 'We never see or store your card details.'],
+  ['Secure iKhokha checkout', 'We never see or store your card details.'],
   ['Reviewed local suppliers', 'Every business is checked before going live.'],
 ]
 

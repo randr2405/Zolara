@@ -117,7 +117,7 @@ export default function PaymentResult({ cancelled = false }) {
       icon: <Spinner />,
       iconClass: 'bg-cream text-gold-deep ring-1 ring-gold/60',
       title: 'Confirming your payment',
-      body: 'This usually takes a few seconds. You can leave this page. Your payment will show as paid once PayFast confirms it.',
+      body: 'This usually takes a few seconds. You can leave this page. Your payment will show as paid once iKhokha confirms it.',
       extra: slow
         ? `This is taking longer than usual. Your ${noun} will update by itself, so you do not need to pay again.`
         : null,

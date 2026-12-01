@@ -16,7 +16,7 @@ const RULES = {
     'How to join Zolara, what we expect, how you are paid, and what happens if standards slip. By applying to sell on Zolara, you agree to these rules and to the Terms of Use.',
   highlights: [
     `Your first ${FREE_MONTHS} months after approval are free. After that the supplier access fee is ${MONTHLY_FEE} per month, and Zolara takes no commission on your sales.`,
-    'PayFast’s processing fee on each sale is deducted from what we pay you, and shows on your Payments page.',
+    'iKhokha’s processing fee on each sale is deducted from what we pay you, and shows on your Payments page.',
     'Earnings are paid every two weeks into the bank account you give us.',
     `${STRIKE_LIMIT} valid complaints within ${STRIKE_WINDOW_DAYS} days means removal, and a ${BAN_MONTHS}-month wait before you can apply again.`,
   ],
@@ -75,7 +75,7 @@ const RULES = {
       bullets: [
         'Customers send you a request. Accept or decline it as soon as you can. When you accept, confirm the delivery cost if there is one. Customers cannot pay until you accept.',
         'Accepting an order takes the quantity off your stock. If you cancel an accepted order that has not been paid, the stock is returned.',
-        'Once the customer has paid through PayFast, you will be emailed and can go ahead. You may only mark an order shipped or a booking completed after the customer has paid.',
+        'Once the customer has paid through iKhokha, you will be emailed and can go ahead. You may only mark an order shipped or a booking completed after the customer has paid.',
         'A paid order or booking cannot be cancelled by you on Zolara. Please contact the Zolara team if there is a problem.',
         'Mark orders as shipped and delivered, and bookings as completed, promptly and honestly. A sale counts towards your balance only after that.',
       ],
@@ -93,7 +93,7 @@ const RULES = {
       bullets: [
         'Services do not have shipping. If you charge a travel or call-out fee, state it clearly in your listing.',
         'If an order is large, heavy or needs special handling, confirm the exact delivery cost when you accept the request, before the customer pays.',
-        'The customer pays the item price and the delivery cost together in one PayFast payment. The delivery cost is paid to you as part of the sale.',
+        'The customer pays the item price and the delivery cost together in one iKhokha payment. The delivery cost is paid to you as part of the sale.',
         'Pack orders properly, use a tracked or insured method where you can, and ship within the time stated in your listing.',
         'Mark the order shipped once it is on its way, and delivered once it arrives. Keep proof of postage or delivery in case of a dispute.',
         'The order is your responsibility until the customer receives it. If it is lost or damaged in transit, you sort it out with the customer and the courier.',
@@ -143,8 +143,8 @@ const RULES = {
       bullets: [
         `Your first ${FREE_MONTHS} months after approval are free. After that, the supplier access fee is ${MONTHLY_FEE} per month, deducted from your balance.`,
         'Zolara takes no commission on your sales, or on the delivery cost the customer pays you.',
-        'PayFast, our payment provider, charges a processing fee on every customer payment, including the delivery cost. The fee depends on how the customer pays, for example by card or Instant EFT. We deduct the exact fee PayFast charged from what we pay you for that sale, and it shows on your Payments page.',
-        'Zolara pays your earnings every two weeks into the bank account you give us, after PayFast fees, your subscription and any other amount you owe are deducted. Keep your banking details accurate. We may delay a payout while we confirm a change to them.',
+        'iKhokha, our payment provider, charges a processing fee on every customer payment, including the delivery cost. The fee depends on how the customer pays, for example by card or Instant EFT. We deduct the exact fee iKhokha charged from what we pay you for that sale, and it shows on your Payments page.',
+        'Zolara pays your earnings every two weeks into the bank account you give us, after iKhokha fees, your subscription and any other amount you owe are deducted. Keep your banking details accurate. We may delay a payout while we confirm a change to them.',
       ],
     },
     {
@@ -172,7 +172,7 @@ const FACTS = [
 const TIMELINE = [
   { title: 'Request', text: 'Customer sends it' },
   { title: 'Accept', text: 'You confirm price and delivery' },
-  { title: 'Payment', text: 'Customer pays on PayFast' },
+  { title: 'Payment', text: 'Customer pays on iKhokha' },
   { title: 'Fulfil', text: 'You ship or complete the service' },
   { title: 'Delivered', text: 'You mark it done' },
   { title: 'Balance', text: 'The sale counts to you' },

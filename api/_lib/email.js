@@ -1,6 +1,6 @@
 // Sends transactional email through Resend's REST API (no extra npm package needed).
 // Env vars: RESEND_API_KEY (required), EMAIL_FROM (e.g. "Zolara <notifications@yourdomain.co.za>"),
-// EMAIL_REPLY_TO (optional), SITE_URL (already used by PayFast).
+// EMAIL_REPLY_TO (optional), SITE_URL (already used by iKhokha).
 
 const COLORS = { emerald: '#0B3D2E', gold: '#C9A24B', goldDeep: '#A67C2E', cream: '#FAF6EE', charcoal: '#2B2B2B' }
 

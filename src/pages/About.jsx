@@ -28,7 +28,7 @@ const PILLARS = [
 
 const PROMISES = [
   ['Pay after they accept', 'Nothing is charged until the supplier confirms.', 'check'],
-  ['Secure PayFast checkout', 'We never see or store your card details.', 'lock'],
+  ['Secure iKhokha checkout', 'We never see or store your card details.', 'lock'],
   ['Reviewed suppliers', 'Every business is checked before going live.', 'shield'],
   ['Local, every time', 'South African businesses only.', 'pin'],
 ]
@@ -37,7 +37,7 @@ const STEPS = [
   ['Find it', 'Browse local products and services, or search by department.'],
   ['Send a request', 'Order or book. No payment is taken at this stage.'],
   ['Supplier accepts', 'The supplier confirms, and we email you straight away.'],
-  ['Pay securely', 'Pay through PayFast. We never see or store your card details.'],
+  ['Pay securely', 'Pay through iKhokha. We never see or store your card details.'],
   ['Tell us how it went', 'Share whether you were satisfied. It helps other customers and keeps suppliers honest.'],
 ]
 
@@ -58,11 +58,11 @@ const SWATCHES = [
 const FAQ = [
   [
     'When do I pay?',
-    <>Only after the supplier accepts your order or booking. When you send a request, no payment is taken. Once they confirm, we email you straight away and you pay securely through PayFast.</>,
+    <>Only after the supplier accepts your order or booking. When you send a request, no payment is taken. Once they confirm, we email you straight away and you pay securely through iKhokha.</>,
   ],
   [
     'Do you store my card details?',
-    <>No. Payments are handled by PayFast, and we never see or store your card details.</>,
+    <>No. Payments are handled by iKhokha, and we never see or store your card details.</>,
   ],
   [
     'What if a supplier does not accept?',
