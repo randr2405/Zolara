@@ -3,11 +3,11 @@ import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext.jsx'
 import useIsAdmin from '../lib/useIsAdmin.js'
 import { CATALOG, mainCategories } from '../lib/constants.js'
-import ZolaraNavLinks from './ZolaraNavLinks.jsx'
 import logo from '../assets/zolara-logo.png'
 
 const item = 'block rounded px-3 py-2 text-sm hover:bg-cream'
 const navLink = 'whitespace-nowrap text-sm font-medium text-emerald-brand hover:text-gold-deep'
+const heading = 'px-3 pb-1 pt-2 text-xs uppercase tracking-wide text-gold-deep'
 const enc = encodeURIComponent
 
 function Heart() {
@@ -123,33 +123,32 @@ export default function Navbar() {
         </div>
 
         <div className="ml-auto flex items-center gap-4 md:ml-0">
-          {user && !isSeller && (
+          {user && (
             <Link to="/favourites" aria-label="Favourites" title="Favourites" className="text-gold-deep"><Heart /></Link>
           )}
           {user ? (
             <details ref={acct} className="relative">
               <summary className={`cursor-pointer list-none ${navLink}`}>Hi, {firstName}</summary>
-              <div onClick={closeAll} className="absolute right-0 z-50 mt-3 w-52 rounded-lg bg-white p-2 shadow-lg ring-1 ring-gold/50">
+              <div onClick={closeAll} className="absolute right-0 z-50 mt-3 w-56 rounded-lg bg-white p-2 shadow-lg ring-1 ring-gold/50">
                 {isAdmin && (
                   <>
                     <Link to="/admin" className={`${item} font-medium text-gold-deep`}>Admin</Link>
                     <Link to="/admin/refunds" className={`${item} font-medium text-gold-deep`}>Refunds</Link>
                   </>
                 )}
-                {isSeller ? (
+                {isSeller && (
                   <>
+                    <p className={heading}>Selling</p>
                     <Link to="/seller" className={item}>Dashboard</Link>
-                    <Link to="/seller/bookings" className={item}>Bookings</Link>
-                    <Link to="/seller/orders" className={item}>Orders</Link>
+                    <Link to="/seller/bookings" className={item}>Bookings received</Link>
+                    <Link to="/seller/orders" className={item}>Orders received</Link>
                     <Link to="/seller/payments" className={item}>Payments</Link>
-                  </>
-                ) : (
-                  <>
-                    <Link to="/my-bookings" className={item}>My bookings</Link>
-                    <Link to="/my-orders" className={item}>My orders</Link>
-                    <Link to="/favourites" className={item}>Favourites</Link>
+                    <p className={`${heading} pt-3`}>Buying</p>
                   </>
                 )}
+                <Link to="/my-bookings" className={item}>My bookings</Link>
+                <Link to="/my-orders" className={item}>My orders</Link>
+                <Link to="/favourites" className={item}>Favourites</Link>
                 <Link to="/account" className={item}>Account</Link>
                 <button onClick={logout} className={`${item} w-full text-left text-gold-deep`}>Log out</button>
               </div>
@@ -164,7 +163,7 @@ export default function Navbar() {
       </div>
 
       <nav className="border-t border-gold/40 bg-cream">
-        <div className="relative mx-auto flex max-w-7xl items-center gap-4 overflow-x-auto px-4 py-2 md:overflow-visible">
+        <div className="relative mx-auto flex max-w-7xl items-center gap-6 overflow-x-auto px-4 py-2 md:overflow-visible">
           <details ref={dept}>
             <summary className="flex cursor-pointer list-none items-center gap-2 whitespace-nowrap rounded-full bg-emerald-brand px-4 py-1.5 text-sm font-medium text-cream">
               <span aria-hidden="true">☰</span> All departments
@@ -187,7 +186,10 @@ export default function Navbar() {
               ))}
             </div>
           </details>
-          <ZolaraNavLinks />
+          <Link to="/shop?type=product" className={navLink}>Products</Link>
+          <Link to="/shop?type=service" className={navLink}>Services</Link>
+          <Link to="/shop?type=product&max=250" className={navLink}>Under R250</Link>
+          <Link to="/shop" className={navLink}>Everything</Link>
         </div>
       </nav>
     </header>
