@@ -1,0 +1,12 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /account
+Disallow: /seller
+Disallow: /my-orders
+Disallow: /my-bookings
+Disallow: /favourites
+Disallow: /payment
+Disallow: /api/
+
+Sitemap: https://www.zolara.co.za/sitemap.xml
