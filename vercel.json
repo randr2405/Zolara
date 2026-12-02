@@ -1,4 +1,6 @@
 {
-  "rewrites": [{ "source": "/((?!api/).*)", "destination": "/" }],
+  "rewrites": [
+    { "source": "/((?!api/|sitemap\\.xml|robots\\.txt).*)", "destination": "/" }
+  ],
   "crons": [{ "path": "/api/subscription-cron", "schedule": "0 4 1 * *" }]
 }
