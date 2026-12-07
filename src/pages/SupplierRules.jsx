@@ -4,6 +4,7 @@ import { OWNER } from '../lib/legal.js'
 
 const MONTHLY_FEE = 'R250'
 const FREE_MONTHS = 3
+const LAPSE_WAIT_MONTHS = 6
 const FEE_PERCENT = 3
 const FEE_ESTIMATE = `${FEE_PERCENT}%`
 const EXAMPLE_SALE = 1000
@@ -16,6 +17,7 @@ const RULES = {
     'How to join Zolara, what we expect, how you are paid, and what happens if standards slip. By applying to sell on Zolara, you agree to these rules and to the Terms of Use.',
   highlights: [
     `Your first ${FREE_MONTHS} months after approval are free. After that the supplier access fee is ${MONTHLY_FEE} per month, and Zolara takes no commission on your sales.`,
+    `If you leave after your ${FREE_MONTHS} free months without subscribing, you must wait ${LAPSE_WAIT_MONTHS} months before you can be approved again.`,
     `iKhokha’s payment processing fee on each sale is deducted from what we pay you. We use an estimate of ${FEE_ESTIMATE} until the exact fee is confirmed, and it shows on your Payments page.`,
     'Earnings are paid every two weeks into the bank account you give us.',
     `${STRIKE_LIMIT} valid complaints within ${STRIKE_WINDOW_DAYS} days means removal, and a ${BAN_MONTHS}-month wait before you can apply again.`,
@@ -122,6 +124,7 @@ const RULES = {
       heading: '12. Fees and payouts',
       bullets: [
         `Your first ${FREE_MONTHS} months after approval are free. After that, the supplier access fee is ${MONTHLY_FEE} per month, deducted from your balance.`,
+        `If you leave Zolara after your ${FREE_MONTHS} free months without subscribing, you must wait ${LAPSE_WAIT_MONTHS} months before you can be approved to sell on Zolara again.`,
         'Zolara takes no commission on your sales.',
         'iKhokha, our payment provider, charges a processing fee on every customer payment. The fee depends on how the customer pays, for example by debit card, credit card or Instant EFT.',
         `We deduct this fee from what we pay you for that sale. Until the exact fee is confirmed against iKhokha’s statement, we deduct an estimate of ${FEE_ESTIMATE} of the sale amount, and we correct any difference in your next statement.`,
