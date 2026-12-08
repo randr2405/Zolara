@@ -6,7 +6,7 @@ import {
 import { doc, onSnapshot, setDoc, serverTimestamp } from 'firebase/firestore'
 import { auth, db } from '../lib/firebase'
 
-const OTP_FROM = Date.parse('2026-12-08T16:00:00+02:00')
+const OTP_FROM = Date.parse('2026-12-08T00:00:00+02:00')
 
 const AuthContext = createContext(null)
 export const useAuth = () => useContext(AuthContext)
