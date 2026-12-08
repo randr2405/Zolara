@@ -10,10 +10,12 @@ import { OWNER } from '../lib/legal.js'
 const MONTHLY_FEE = 'R250'
 const FREE_MONTHS = 3
 const LAPSE_WAIT_MONTHS = 6
-const FEE_PERCENT = 3
-const FEE_ESTIMATE = `${FEE_PERCENT}%`
+const CARD_FEE_PERCENT = 3.2
+const CARD_FEE_FIXED = 2
+const EFT_FEE_PERCENT = 2
+const EFT_FEE_MIN = 2
 const EXAMPLE_SALE = 1000
-const EXAMPLE_FEE = (EXAMPLE_SALE * FEE_PERCENT) / 100
+const EXAMPLE_FEE = (EXAMPLE_SALE * CARD_FEE_PERCENT) / 100 + CARD_FEE_FIXED
 const NON_SOLICIT_MONTHS = 12
 export const AGREEMENT_VERSION = '2026-12-08'
 
@@ -32,7 +34,7 @@ const RULES = {
   highlights: [
     `Your first ${FREE_MONTHS} months after approval are free. After that the supplier access fee is ${MONTHLY_FEE} per month, and Zolara takes no commission on your sales.`,
     `If you leave after your ${FREE_MONTHS} free months without subscribing, you must wait ${LAPSE_WAIT_MONTHS} months before you can be approved again.`,
-    `iKhokha’s payment processing fee on each sale is deducted from what we pay you. We use an estimate of ${FEE_ESTIMATE} until the exact fee is confirmed, and it shows on your Payments page.`,
+    `PayFast’s payment processing fee on each sale is deducted from what we pay you. It depends on how the customer pays, and for a card payment it is currently ${CARD_FEE_PERCENT}% plus R${CARD_FEE_FIXED} before VAT. The exact fee for each sale shows on your Payments page.`,
     'Earnings are paid every two weeks into the bank account you give us.',
     `Customers you meet through Zolara may not be taken off Zolara, while you sell here and for ${NON_SOLICIT_MONTHS} months after you leave.`,
     `${STRIKE_LIMIT} valid complaints within ${STRIKE_WINDOW_DAYS} days means removal, and a ${BAN_MONTHS}-month wait before you can apply again.`,
@@ -92,7 +94,7 @@ const RULES = {
       bullets: [
         'Customers send you a request. Accept or decline it as soon as you can. Customers cannot pay until you accept.',
         'Accepting an order takes the quantity off your stock. If you cancel an accepted order that has not been paid, the stock is returned.',
-        'Once the customer has paid through iKhokha, you will be emailed and can go ahead. You may only mark an order shipped or a booking completed after the customer has paid.',
+        'Once the customer has paid through PayFast, you will be emailed and can go ahead. You may only mark an order shipped or a booking completed after the customer has paid.',
         'A paid order or booking cannot be cancelled by you on Zolara. Please contact the Zolara team if there is a problem.',
         'Mark orders as shipped and delivered, and bookings as completed, promptly and honestly. A sale counts towards your balance only after that.',
       ],
@@ -160,10 +162,10 @@ const RULES = {
         `Your first ${FREE_MONTHS} months after approval are free. After that, the supplier access fee is ${MONTHLY_FEE} per month, deducted from your balance.`,
         `If you leave Zolara after your ${FREE_MONTHS} free months without subscribing, you must wait ${LAPSE_WAIT_MONTHS} months before you can be approved to sell on Zolara again.`,
         'Zolara takes no commission on your sales.',
-        'iKhokha, our payment provider, charges a processing fee on every customer payment. The fee depends on how the customer pays, for example by debit card, credit card or Instant EFT.',
-        `We deduct this fee from what we pay you for that sale. Until the exact fee is confirmed against iKhokha’s statement, we deduct an estimate of ${FEE_ESTIMATE} of the sale amount, and we correct any difference in your next statement.`,
-        `For example, on a sale of R${EXAMPLE_SALE.toLocaleString('en-ZA')} the estimated fee is R${EXAMPLE_FEE.toLocaleString('en-ZA')}, so R${(EXAMPLE_SALE - EXAMPLE_FEE).toLocaleString('en-ZA')} counts towards your balance. The fee for each sale shows on your Payments page.`,
-        'Zolara pays your earnings every two weeks into the bank account you give us, after iKhokha fees, your subscription and any other amount you owe are deducted. Keep your banking details accurate. We may delay a payout while we confirm a change to them.',
+        `PayFast, our payment provider, charges a processing fee on every customer payment. The fee depends on how the customer pays. PayFast’s published rates are currently ${CARD_FEE_PERCENT}% plus R${CARD_FEE_FIXED} for a credit or cheque card payment and ${EFT_FEE_PERCENT}% (minimum R${EFT_FEE_MIN}) for Instant EFT, both before VAT. Other payment methods cost differently, and PayFast may change its rates.`,
+        'We deduct the fee PayFast charges for each sale from what we pay you for that sale. The exact fee for each sale shows on your Payments page.',
+        `For example, on a card payment of R${EXAMPLE_SALE.toLocaleString('en-ZA')} the fee is R${EXAMPLE_FEE.toLocaleString('en-ZA')} before VAT, so about R${(EXAMPLE_SALE - EXAMPLE_FEE).toLocaleString('en-ZA')} counts towards your balance.`,
+        'Zolara pays your earnings every two weeks into the bank account you give us, after PayFast fees, your subscription and any other amount you owe are deducted. Keep your banking details accurate. We may delay a payout while we confirm a change to them.',
       ],
     },
     {
