@@ -177,7 +177,7 @@ export default function AdminReports() {
   }
 
   function exportCsv() {
-    const header = ['Supplier', 'Status', 'Sales in period', 'Sales all time', 'iKhokha fees', 'Subscriptions', 'Paid out', 'Adjustments', 'Balance owed']
+    const header = ['Supplier', 'Status', 'Sales in period', 'Sales all time', 'PayFast fees', 'Subscriptions', 'Paid out', 'Adjustments', 'Balance owed']
     const lines = rows.map((r) => [
       r.seller.businessName, r.status, r.periodSales / 100, r.earned / 100, -r.fees / 100,
       r.subscriptions / 100, r.paid / 100, r.adjustments / 100, r.balance / 100,
@@ -218,7 +218,7 @@ export default function AdminReports() {
           ],
           rows: [
             { measure: 'Sales in period', amount: sum(rows, (r) => r.periodSales) },
-            { measure: 'iKhokha fees deducted', amount: -sum(rows, (r) => r.fees) },
+            { measure: 'PayFast fees deducted', amount: -sum(rows, (r) => r.fees) },
             { measure: 'Subscriptions charged', amount: -sum(rows, (r) => r.subscriptions) },
             { measure: 'Paid out', amount: -sum(rows, (r) => r.paid) },
             { measure: 'Total owed to suppliers', amount: sum(rows, (r) => r.balance) },
@@ -234,7 +234,7 @@ export default function AdminReports() {
             { header: 'Banking details', key: 'banking', width: 16 },
             { header: 'Sales in period', key: 'periodSales', type: 'cents', width: 18, total: true },
             { header: 'Sales all time', key: 'earned', type: 'cents', width: 18, total: true },
-            { header: 'iKhokha fees', key: 'fees', type: 'cents', width: 18, total: true },
+            { header: 'PayFast fees', key: 'fees', type: 'cents', width: 18, total: true },
             { header: 'Subscriptions', key: 'subscriptions', type: 'cents', width: 18, total: true },
             { header: 'Paid out', key: 'paid', type: 'cents', width: 18, total: true },
             { header: 'Adjustments', key: 'adjustments', type: 'cents', width: 18, total: true },
@@ -296,7 +296,7 @@ export default function AdminReports() {
 
   const summary = [
     ['Sales in period', formatZAR(totals.period)],
-    ['iKhokha fees', formatZAR(-totals.fees)],
+    ['PayFast fees', formatZAR(-totals.fees)],
     ['Subscriptions charged', formatZAR(-totals.subs)],
     ['Paid out', formatZAR(-totals.paid)],
   ]
@@ -401,7 +401,7 @@ export default function AdminReports() {
                 <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
                   <Metric label="Period sales" value={formatZAR(r.periodSales)} />
                   <Metric label="All sales" value={formatZAR(r.earned)} />
-                  <Metric label="iKhokha fees" value={formatZAR(-r.fees)} />
+                  <Metric label="PayFast fees" value={formatZAR(-r.fees)} />
                   <Metric label="Subscriptions" value={formatZAR(r.subscriptions)} />
                   <Metric label="Paid out" value={formatZAR(r.paid)} />
                   <Metric label="Adjustments" value={formatZAR(r.adjustments)} />
@@ -467,7 +467,7 @@ export default function AdminReports() {
                 {attention.map((p) => (
                   <li key={p.id} className="rounded-lg bg-red-50 px-3 py-2">
                     {formatDate(p.paidAt)} · {p.sellerName} · {p.title} · {formatZAR(p.amountCents)} ·
-                    iKhokha ref {p.pfPaymentId || '-'}. Refund in the iKhokha dashboard, then add an Adjustment.
+                    PayFast ref {p.pfPaymentId || '-'}. Refund in the PayFast dashboard, then add an Adjustment.
                   </li>
                 ))}
               </ul>
@@ -506,8 +506,8 @@ export default function AdminReports() {
         </section>
 
         <p className="mt-8 rounded-xl border-l-4 border-gold bg-white px-4 py-3 text-xs leading-relaxed sm:text-sm">
-          Sales count when the customer has paid through iKhokha and the booking is completed or the
-          order is delivered. For orders, the delivery cost the customer paid is part of the sale. iKhokha
+          Sales count when the customer has paid through PayFast and the booking is completed or the
+          order is delivered. For orders, the delivery cost the customer paid is part of the sale. PayFast
           fees are deducted from each supplier’s balance.
         </p>
       </main>

@@ -358,7 +358,7 @@ export default function SellerPayments() {
           ],
           rows: [
             { measure: 'Sales completed', amount: earned },
-            { measure: 'iKhokha fees', amount: -fees },
+            { measure: 'PayFast fees', amount: -fees },
             { measure: 'Subscription', amount: subscriptions },
             { measure: 'Paid to you', amount: paid },
             { measure: 'Adjustments', amount: adjustments },
@@ -392,7 +392,7 @@ export default function SellerPayments() {
             { header: 'Type', key: 'kind', width: 14 },
             { header: 'Amount', key: 'amount', type: 'cents', width: 18, total: true },
             { header: 'of which delivery', key: 'delivery', type: 'cents', width: 18, total: true },
-            { header: 'iKhokha fee', key: 'fee', type: 'cents', width: 16, total: true },
+            { header: 'PayFast fee', key: 'fee', type: 'cents', width: 16, total: true },
             { header: 'You receive', key: 'net', type: 'cents', width: 18, total: true },
           ],
           rows: sales.map((s) => ({
@@ -414,7 +414,7 @@ export default function SellerPayments() {
 
   const stats = [
     ['Sales completed', formatZAR(earned)],
-    ['iKhokha fees', formatZAR(-fees)],
+    ['PayFast fees', formatZAR(-fees)],
     ['Subscription', formatZAR(subscriptions)],
     ['Paid to you', formatZAR(paid)],
   ]
@@ -498,9 +498,9 @@ export default function SellerPayments() {
               </button>
               {showHow && (
                 <p className="mt-2 rounded-xl border-l-4 border-gold bg-white px-4 py-3 text-sm text-charcoal/80 shadow-sm">
-                  A sale counts once the customer has paid through iKhokha and the booking is marked completed
+                  A sale counts once the customer has paid through PayFast and the booking is marked completed
                   or the order is marked delivered. For orders, the delivery cost the customer paid is part of
-                  the sale. Zolara pays your balance every two weeks, after iKhokha’s fee on each sale and the
+                  the sale. Zolara pays your balance every two weeks, after PayFast’s fee on each sale and the
                   R250 monthly subscription are deducted.
                 </p>
               )}
@@ -590,7 +590,7 @@ export default function SellerPayments() {
                   )}
                   {s.fee > 0 && (
                     <>
-                      <p className="text-xs text-gold-deep">iKhokha fee {formatZAR(-s.fee)}</p>
+                      <p className="text-xs text-gold-deep">PayFast fee {formatZAR(-s.fee)}</p>
                       <p className="text-xs text-charcoal/70">You receive {formatZAR((s.cents || 0) - s.fee)}</p>
                     </>
                   )}

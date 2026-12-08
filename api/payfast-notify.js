@@ -112,9 +112,6 @@ export default async function handler(req, res) {
       return { kind: p.kind, id: p.refId }
     })
 
-    // Email the buyer and the supplier. A mail problem must never make PayFast think the
-    // notification failed, so errors are logged and swallowed. Awaited so the function
-    // is not frozen before the emails go out.
     if (paidNow) {
       try {
         await notifyEvent({ kind: paidNow.kind, id: paidNow.id, event: 'paid' })
