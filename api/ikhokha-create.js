@@ -31,10 +31,15 @@ export default async function handler(req, res) {
     if (!listing.exists) return fail(res, 409, 'listing')
     const unit = listing.data().priceCents
     const quantity = kind === 'order' ? item.quantity : 1
-    const amountCents = unit * quantity
-    if (!Number.isInteger(unit) || !Number.isInteger(quantity) || unit < 1 || quantity < 1) {
+    const deliveryCents = kind === 'order' && item.deliveryCents !== undefined ? item.deliveryCents : 0
+    if (
+      !Number.isInteger(unit) || !Number.isInteger(quantity) || unit < 1 || quantity < 1 ||
+      !Number.isInteger(deliveryCents) || deliveryCents < 0
+    ) {
       return fail(res, 409, 'amount')
     }
+    const itemsCents = unit * quantity
+    const amountCents = itemsCents + deliveryCents
 
     const payRef = adminDb.collection('payments').doc()
     await payRef.set({
@@ -45,28 +50,38 @@ export default async function handler(req, res) {
       sellerId: item.sellerId,
       sellerName: item.sellerName || '',
       title: item.listingTitle || '',
+      itemsCents,
+      deliveryCents,
       amountCents,
       status: 'pending',
       createdAt: FieldValue.serverTimestamp(),
     })
 
     const site = (process.env.SITE_URL || '').replace(/\/$/, '')
-    const link = await createPaylink({
-      entityID: (process.env.IKHOKHA_APP_ID || '').trim(),
-      externalEntityID: item.sellerId,
-      amount: amountCents,
-      currency: 'ZAR',
-      requesterUrl: site,
-      mode: process.env.IKHOKHA_MODE || 'live',
-      description: String(item.listingTitle || 'Zolara order').slice(0, 100),
-      externalTransactionID: payRef.id,
-      urls: {
-        callbackUrl: `${site}/api/ikhokha-notify`,
-        successPageUrl: `${site}/payment/success?type=${kind}&id=${id}`,
-        failurePageUrl: `${site}/payment/cancelled?type=${kind}&id=${id}`,
-        cancelUrl: `${site}/payment/cancelled?type=${kind}&id=${id}`,
-      },
-    })
+
+    let link
+    try {
+      link = await createPaylink({
+        entityID: (process.env.IKHOKHA_APP_ID || '').trim(),
+        amount: amountCents,
+        currency: 'ZAR',
+        requesterUrl: site,
+        mode: process.env.IKHOKHA_MODE || 'live',
+        description: String(item.listingTitle || 'Zolara order').slice(0, 100),
+        externalTransactionID: payRef.id,
+        urls: {
+          callbackUrl: `${site}/api/ikhokha-notify`,
+          successPageUrl: `${site}/payment/success?type=${kind}&id=${id}`,
+          failurePageUrl: `${site}/payment/cancelled?type=${kind}&id=${id}`,
+          cancelUrl: `${site}/payment/cancelled?type=${kind}&id=${id}`,
+        },
+      })
+    } catch (err) {
+      await payRef
+        .update({ status: 'failed', updatedAt: FieldValue.serverTimestamp() })
+        .catch(() => {})
+      throw err
+    }
 
     await payRef.update({ paylinkId: link.paylinkID || '' })
     return res.status(200).json({ url: link.paylinkUrl })
