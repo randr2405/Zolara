@@ -65,7 +65,7 @@ export default function Signup() {
     if (busy) return
     setError('')
     if (form.password.length < 6) return setError('Password must be at least 6 characters.')
-    if (!agreed) return setError('Please confirm that you are 18 or older and agree to the Terms and Privacy Policy.')
+    if (!agreed) return setError('Please agree to the Terms and Privacy Policy.')
     setBusy(true)
     try {
       await signup({ ...form, name: form.name.trim(), email: form.email.trim() })
@@ -197,7 +197,7 @@ export default function Signup() {
             className="mt-1 h-5 w-5 flex-none cursor-pointer accent-emerald-brand"
           />
           <span>
-            I am 18 or older and I agree to the{' '}
+            I agree to the{' '}
             <a
               href="/terms"
               target="_blank"
