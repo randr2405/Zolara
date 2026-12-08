@@ -1,8 +1,6 @@
 import { adminAuth, adminDb } from './_lib/admin.js'
 import { COLLECTION, notifyEvent } from './_lib/notifications.js'
 
-// Events the supplier may trigger, per kind. "paid" is never accepted here:
-// it is sent from payfast-notify after iKhokha confirms the payment.
 const SELLER_EVENTS = {
   booking: ['confirmed', 'declined', 'completed'],
   order: ['confirmed', 'declined', 'shipped', 'delivered'],

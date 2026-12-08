@@ -6,6 +6,8 @@ import {
 import { doc, onSnapshot, setDoc, serverTimestamp } from 'firebase/firestore'
 import { auth, db } from '../lib/firebase'
 
+const OTP_FROM = Date.parse('2026-12-08T16:00:00+02:00')
+
 const AuthContext = createContext(null)
 export const useAuth = () => useContext(AuthContext)
 
@@ -13,6 +15,7 @@ export function AuthProvider({ children }) {
   const [user, setUser] = useState(null)
   const [profile, setProfile] = useState(null)
   const [loading, setLoading] = useState(true)
+  const [, setRefreshed] = useState(0)
 
   useEffect(() => {
     return onAuthStateChanged(auth, (u) => {
@@ -42,7 +45,7 @@ export function AuthProvider({ children }) {
     await setDoc(doc(db, 'users', cred.user.uid), {
       displayName: name,
       email,
-      role, // 'buyer' or 'seller'
+      role,
       createdAt: serverTimestamp(),
     })
   }
@@ -51,8 +54,18 @@ export function AuthProvider({ children }) {
     signInWithEmailAndPassword(auth, email, password)
   const logout = () => signOut(auth)
 
+  async function refreshUser() {
+    await auth.currentUser.reload()
+    await auth.currentUser.getIdToken(true)
+    setRefreshed((n) => n + 1)
+  }
+
+  const needsOtp = Boolean(
+    user && !user.emailVerified && Date.parse(user.metadata.creationTime) >= OTP_FROM
+  )
+
   return (
-    <AuthContext.Provider value={{ user, profile, loading, signup, login, logout }}>
+    <AuthContext.Provider value={{ user, profile, loading, needsOtp, refreshUser, signup, login, logout }}>
       {children}
     </AuthContext.Provider>
   )

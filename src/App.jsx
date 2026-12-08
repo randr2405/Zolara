@@ -34,6 +34,7 @@ import AdminReports from './pages/AdminReports.jsx'
 import AdminRefunds from './pages/AdminRefunds.jsx'
 import Favourites from './pages/Favourites.jsx'
 import PaymentResult from './pages/PaymentResult.jsx'
+import VerifyEmail from './pages/VerifyEmail.jsx'
 
 export default function App() {
   return (
@@ -47,6 +48,7 @@ export default function App() {
               <Route path="/" element={<Home />} />
               <Route path="/login" element={<Login />} />
               <Route path="/signup" element={<Signup />} />
+              <Route path="/verify" element={<VerifyEmail />} />
               <Route path="/forgot-password" element={<ForgotPassword />} />
               <Route path="/about" element={<About />} />
               <Route path="/contact" element={<Contact />} />
