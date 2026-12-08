@@ -7,6 +7,7 @@ import { db } from '../lib/firebase'
 import { useAuth } from '../context/AuthContext.jsx'
 import { formatZAR } from '../lib/constants.js'
 import SellerProfileForm from '../components/SellerProfileForm.jsx'
+import { AGREEMENT_VERSION } from './SupplierRules.jsx'
 
 const btn =
   'inline-flex min-h-[44px] items-center justify-center rounded-full px-5 py-2 text-sm font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 disabled:opacity-60'
@@ -187,6 +188,20 @@ export default function SellerDashboard() {
   const [reason, setReason] = useState('')
   const [loadError, setLoadError] = useState('')
   const [listingsError, setListingsError] = useState('')
+  const [signed, setSigned] = useState(undefined)
+
+  useEffect(
+    () =>
+      onSnapshot(
+        doc(db, 'supplierAgreements', `${user.uid}_${AGREEMENT_VERSION}`),
+        (s) => setSigned(s.exists()),
+        (err) => {
+          console.error(err)
+          setSigned(false)
+        }
+      ),
+    [user.uid]
+  )
 
   useEffect(
     () =>
@@ -335,6 +350,16 @@ export default function SellerDashboard() {
           </div>
         )}
 
+        {signed === false && (
+          <div role="alert" className="mb-6 rounded-2xl border-l-4 border-gold bg-white p-4 text-sm shadow-sm sm:p-5">
+            <p className="font-semibold text-gold-deep">Sign the supplier agreement</p>
+            <p className="mt-1 text-charcoal/80">You need to sign it before you can add listings.</p>
+            <Link to="/supplier-rules" className={`${btnPrimary} mt-3`}>
+              Read and sign
+            </Link>
+          </div>
+        )}
+
         {editing && (
           <div className="mb-6 rounded-2xl border border-gold/40 bg-white p-5 shadow-sm sm:p-6">
             <SellerProfileForm seller={seller} onDone={() => setEditing(false)} />
@@ -349,10 +374,12 @@ export default function SellerDashboard() {
 
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <h2 className="font-display text-xl font-semibold text-emerald-brand">Your listings</h2>
-          <Link to="/seller/listings/new" className={`${btnPrimary} gap-2`}>
-            <Icon name="plus" size={16} />
-            Add listing
-          </Link>
+          {signed && (
+            <Link to="/seller/listings/new" className={`${btnPrimary} gap-2`}>
+              <Icon name="plus" size={16} />
+              Add listing
+            </Link>
+          )}
         </div>
 
         {listings.length > 0 && (
@@ -370,10 +397,12 @@ export default function SellerDashboard() {
           <div className="rounded-2xl border border-gold/40 bg-white p-8 text-center shadow-sm">
             <p className="font-display text-xl font-semibold text-emerald-brand">No listings yet</p>
             <p className="mt-2 text-sm text-charcoal/70">Add your first product or service to get started.</p>
-            <Link to="/seller/listings/new" className={`${btnPrimary} mt-5 gap-2`}>
-              <Icon name="plus" size={16} />
-              Add your first listing
-            </Link>
+            {signed && (
+              <Link to="/seller/listings/new" className={`${btnPrimary} mt-5 gap-2`}>
+                <Icon name="plus" size={16} />
+                Add your first listing
+              </Link>
+            )}
           </div>
         ) : (
           <ul className="flex flex-col gap-4">

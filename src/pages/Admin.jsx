@@ -7,6 +7,7 @@ import { db } from '../lib/firebase'
 import DataRequests from '../components/DataRequests.jsx'
 import { STRIKE_LIMIT, STRIKE_WINDOW_DAYS, strikeLabel } from '../lib/strikes.js'
 import { downloadWorkbook, stampDate } from '../lib/reportExport.js'
+import { AGREEMENT_VERSION } from './SupplierRules.jsx'
 
 const statusOf = (s) => s.status || (s.verified ? 'approved' : 'pending')
 
@@ -122,11 +123,16 @@ function SellerCard({ seller, status, complaintCount, strikes }) {
     setOpen(!open)
     if (!details) {
       try {
-        const [app, usr] = await Promise.all([
+        const [app, usr, agreement] = await Promise.all([
           getDoc(doc(db, 'applications', seller.id)),
           getDoc(doc(db, 'users', seller.id)),
+          getDoc(doc(db, 'supplierAgreements', `${seller.id}_${AGREEMENT_VERSION}`)),
         ])
-        setDetails({ app: app.exists() ? app.data() : {}, email: usr.exists() ? usr.data().email : '' })
+        setDetails({
+          app: app.exists() ? app.data() : {},
+          email: usr.exists() ? usr.data().email : '',
+          agreement: agreement.exists() ? agreement.data() : null,
+        })
       } catch (err) {
         console.error(err)
         setError('Could not load details.')
@@ -228,6 +234,25 @@ function SellerCard({ seller, status, complaintCount, strikes }) {
             <Row label="References" value={details?.app?.references} wide />
             <Row label="Examples of work" value={details?.app?.examples} wide />
           </dl>
+          {details?.agreement && (
+            <div className="mt-4">
+              <p className="text-xs font-medium text-gold-deep">
+                Signed by {details.agreement.fullName}
+                {details.agreement.businessName ? ` for ${details.agreement.businessName}` : ''} on{' '}
+                {details.agreement.signedAt?.toDate?.().toLocaleString('en-ZA')} (version {details.agreement.version})
+              </p>
+              <img
+                src={details.agreement.signature}
+                alt={`Signature of ${details.agreement.fullName}`}
+                className="mt-2 w-full max-w-xs rounded-xl border border-gold/50 bg-white"
+              />
+            </div>
+          )}
+          {details && !details.agreement && (
+            <p className="mt-3 rounded-xl bg-cream px-4 py-3 text-sm text-gold-deep">
+              This supplier has not signed the current agreement.
+            </p>
+          )}
           {details && !details.app?.references && (
             <p className="mt-3 rounded-xl bg-cream px-4 py-3 text-sm text-gold-deep">
               No application details on file for this supplier.

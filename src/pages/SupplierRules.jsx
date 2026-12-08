@@ -1,4 +1,9 @@
+import { useEffect, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { doc, getDoc, serverTimestamp, setDoc } from 'firebase/firestore'
 import LegalPage from '../components/LegalPage.jsx'
+import { useAuth } from '../context/AuthContext.jsx'
+import { db } from '../lib/firebase.js'
 import { BAN_MONTHS, STRIKE_LIMIT, STRIKE_WINDOW_DAYS } from '../lib/strikes.js'
 import { OWNER } from '../lib/legal.js'
 
@@ -9,6 +14,15 @@ const FEE_PERCENT = 3
 const FEE_ESTIMATE = `${FEE_PERCENT}%`
 const EXAMPLE_SALE = 1000
 const EXAMPLE_FEE = (EXAMPLE_SALE * FEE_PERCENT) / 100
+const NON_SOLICIT_MONTHS = 12
+export const AGREEMENT_VERSION = '2026-12-08'
+
+const CONFIRMATIONS = [
+  'I have read and agree to the Supplier Rules and the Terms of Use.',
+  `I will not collect, keep or use Zolara customers’ details to market to them or move them off Zolara, while I am a supplier and for ${NON_SOLICIT_MONTHS} months after I leave.`,
+  'I understand that Zolara is a marketplace, and that I am responsible for my own products, services, delivery and quality.',
+  'The information I have given is true, and I am authorised to sign for myself or my business.',
+]
 
 const RULES = {
   path: '/supplier-rules',
@@ -20,6 +34,7 @@ const RULES = {
     `If you leave after your ${FREE_MONTHS} free months without subscribing, you must wait ${LAPSE_WAIT_MONTHS} months before you can be approved again.`,
     `iKhokha’s payment processing fee on each sale is deducted from what we pay you. We use an estimate of ${FEE_ESTIMATE} until the exact fee is confirmed, and it shows on your Payments page.`,
     'Earnings are paid every two weeks into the bank account you give us.',
+    `Customers you meet through Zolara may not be taken off Zolara, while you sell here and for ${NON_SOLICIT_MONTHS} months after you leave.`,
     `${STRIKE_LIMIT} valid complaints within ${STRIKE_WINDOW_DAYS} days means removal, and a ${BAN_MONTHS}-month wait before you can apply again.`,
   ],
   sections: [
@@ -93,17 +108,36 @@ const RULES = {
     {
       heading: '8. Customer details',
       paras: [
-        'You will see customers’ names, emails, phone numbers and addresses so you can fulfil their order or booking. Use them only for that purpose, and never share them or use them for anything else.',
+        'You will see customers’ names, emails, phone numbers and addresses so you can fulfil their order or booking. Use them only for that purpose, and never share them or use them for anything else. You must protect them as required by the Protection of Personal Information Act 4 of 2013.',
+      ],
+      bullets: [
+        'Do not copy, export or build your own list or database of Zolara customers.',
+        'Do not use their details for marketing, promotions or broadcast messages.',
+        'Delete any copies once they are no longer needed for the order or booking, unless the law requires you to keep them.',
+        'Tell Zolara straight away if customer details are lost, leaked or accessed by someone who should not have them.',
       ],
     },
     {
-      heading: '9. Customer feedback and complaints',
+      heading: '9. Keeping customers on Zolara',
+      paras: [
+        `While you are a supplier, and for ${NON_SOLICIT_MONTHS} months after you leave or are removed, you may not do any of the following with a customer you met through Zolara:`,
+      ],
+      bullets: [
+        'Invite or encourage them to order, book or pay outside Zolara.',
+        'Contact them to move their business to you, another business or another platform.',
+        'Give or sell their details to anyone else.',
+        'This does not apply to a customer you can show was already your customer before their first Zolara order or booking with you.',
+        'Breaking this section can lead to immediate removal, and Zolara may claim any loss it suffers and take legal action.',
+      ],
+    },
+    {
+      heading: '10. Customer feedback and complaints',
       paras: [
         'After a service is completed or an order is delivered, customers can tell us whether they were satisfied. We take service seriously, and we read every complaint. A satisfaction score appears on your profile once you have enough reviews.',
       ],
     },
     {
-      heading: '10. Warnings and removal',
+      heading: '11. Warnings and removal',
       paras: [
         `We review each complaint before it counts, and you can respond to a complaint before a decision is made. Valid complaints are handled in steps, counted over a rolling ${STRIKE_WINDOW_DAYS} days:`,
       ],
@@ -115,13 +149,13 @@ const RULES = {
       ],
     },
     {
-      heading: '11. Fair play',
+      heading: '12. Fair play',
       paras: [
         `Zolara is owned by ${OWNER}. R&R Site Solutions, a division of ${OWNER}, also sells on Zolara as its founding supplier and a preferred supplier, and its listings may be shown first and marked as such. It competes with other suppliers on the same terms as everyone else. Zolara uses administrator access to bookings, orders and supplier details only to run the marketplace, and not for the benefit of any supplier.`,
       ],
     },
     {
-      heading: '12. Fees and payouts',
+      heading: '13. Fees and payouts',
       bullets: [
         `Your first ${FREE_MONTHS} months after approval are free. After that, the supplier access fee is ${MONTHLY_FEE} per month, deducted from your balance.`,
         `If you leave Zolara after your ${FREE_MONTHS} free months without subscribing, you must wait ${LAPSE_WAIT_MONTHS} months before you can be approved to sell on Zolara again.`,
@@ -133,13 +167,14 @@ const RULES = {
       ],
     },
     {
-      heading: '13. Your responsibilities',
+      heading: '14. Your responsibilities',
       paras: [
         'You are responsible for your own taxes, licences, insurance and compliance with the law, including the Consumer Protection Act 68 of 2008 in the way you sell.',
+        'To the extent the law allows, you agree to cover Zolara for claims, losses and costs caused by your products or services, your breach of these rules or your misuse of customer details.',
       ],
     },
     {
-      heading: '14. Zolara’s role',
+      heading: '15. Zolara’s role',
       paras: [
         'Zolara is a marketplace that connects customers with independent suppliers. Suppliers, not Zolara, provide the products and services listed and are responsible for delivery, timing and quality. To the extent the law allows, Zolara is not responsible for delays or problems with a supplier’s products or services, including where a supplier does not deliver. Nothing in these rules limits any rights a customer has under South African law.',
       ],
@@ -147,6 +182,210 @@ const RULES = {
   ],
 }
 
+function SignaturePad({ onChange }) {
+  const canvasRef = useRef(null)
+  const drawing = useRef(false)
+  const length = useRef(0)
+  const last = useRef(null)
+
+  function point(e) {
+    const canvas = canvasRef.current
+    const rect = canvas.getBoundingClientRect()
+    return {
+      x: ((e.clientX - rect.left) * canvas.width) / rect.width,
+      y: ((e.clientY - rect.top) * canvas.height) / rect.height,
+    }
+  }
+
+  function start(e) {
+    e.preventDefault()
+    e.currentTarget.setPointerCapture(e.pointerId)
+    drawing.current = true
+    last.current = point(e)
+  }
+
+  function move(e) {
+    if (!drawing.current) return
+    const next = point(e)
+    const ctx = canvasRef.current.getContext('2d')
+    ctx.lineWidth = 2.5
+    ctx.lineCap = 'round'
+    ctx.strokeStyle = '#1f1f1f'
+    ctx.beginPath()
+    ctx.moveTo(last.current.x, last.current.y)
+    ctx.lineTo(next.x, next.y)
+    ctx.stroke()
+    length.current += Math.hypot(next.x - last.current.x, next.y - last.current.y)
+    last.current = next
+  }
+
+  function end() {
+    if (!drawing.current) return
+    drawing.current = false
+    if (length.current > 60) onChange(canvasRef.current.toDataURL('image/png'))
+  }
+
+  function clear() {
+    const canvas = canvasRef.current
+    canvas.getContext('2d').clearRect(0, 0, canvas.width, canvas.height)
+    length.current = 0
+    onChange('')
+  }
+
+  return (
+    <div>
+      <canvas
+        ref={canvasRef}
+        width={600}
+        height={200}
+        onPointerDown={start}
+        onPointerMove={move}
+        onPointerUp={end}
+        onPointerCancel={end}
+        aria-label="Draw your signature"
+        className="w-full touch-none rounded-xl border border-gold/50 bg-white"
+      />
+      <button type="button" onClick={clear} className="py-2 text-sm font-medium text-emerald-brand underline">
+        Clear signature
+      </button>
+    </div>
+  )
+}
+
+function SignAgreement() {
+  const { user, profile, loading } = useAuth()
+  const uid = user?.uid
+  const [status, setStatus] = useState('loading')
+  const [name, setName] = useState('')
+  const [business, setBusiness] = useState('')
+  const [ticks, setTicks] = useState(() => CONFIRMATIONS.map(() => false))
+  const [signature, setSignature] = useState('')
+  const [error, setError] = useState('')
+  const [busy, setBusy] = useState(false)
+
+  useEffect(() => {
+    if (!uid) return
+    let active = true
+    setStatus('loading')
+    getDoc(doc(db, 'supplierAgreements', `${uid}_${AGREEMENT_VERSION}`))
+      .then((snap) => active && setStatus(snap.exists() ? 'signed' : 'unsigned'))
+      .catch(() => active && setStatus('unsigned'))
+    return () => {
+      active = false
+    }
+  }, [uid])
+
+  async function handleSubmit(e) {
+    e.preventDefault()
+    if (busy) return
+    setError('')
+    if (!name.trim()) return setError('Please enter your full name.')
+    if (!ticks.every(Boolean)) return setError('Please tick every box.')
+    if (!signature) return setError('Please draw your signature.')
+    setBusy(true)
+    try {
+      await setDoc(doc(db, 'supplierAgreements', `${uid}_${AGREEMENT_VERSION}`), {
+        uid,
+        email: user.email,
+        fullName: name.trim(),
+        businessName: business.trim(),
+        signature,
+        confirmations: CONFIRMATIONS,
+        agreementText: JSON.stringify(RULES.sections),
+        version: AGREEMENT_VERSION,
+        signedAt: serverTimestamp(),
+      })
+      setStatus('signed')
+    } catch {
+      setError('We could not save your signature. Please try again.')
+    }
+    setBusy(false)
+  }
+
+  const box = 'mx-auto my-8 max-w-3xl rounded-xl border border-gold/50 bg-white p-5'
+  const input = 'mt-1 w-full rounded-lg border border-gold/50 px-3 py-2'
+
+  if (loading) return <div className={box}>Loading…</div>
+
+  if (!uid) {
+    return (
+      <div className={box}>
+        <Link
+          to="/login"
+          state={{ from: { pathname: '/supplier-rules' } }}
+          className="font-medium text-emerald-brand underline"
+        >
+          Log in
+        </Link>{' '}
+        to sign the supplier agreement.
+      </div>
+    )
+  }
+
+  if (profile?.role !== 'seller') return null
+
+  if (status === 'loading') return <div className={box}>Loading…</div>
+
+  if (status === 'signed') {
+    return (
+      <div className={box} role="status">
+        You have signed the current supplier agreement. Thank you.
+      </div>
+    )
+  }
+
+  return (
+    <form onSubmit={handleSubmit} className={`${box} flex flex-col gap-4`}>
+      <h2 className="text-xl font-medium text-emerald-brand">Sign the supplier agreement</h2>
+
+      <label className="text-sm">
+        Full name
+        <input value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" className={input} />
+      </label>
+
+      <label className="text-sm">
+        Business name (if any)
+        <input value={business} onChange={(e) => setBusiness(e.target.value)} className={input} />
+      </label>
+
+      {CONFIRMATIONS.map((text, i) => (
+        <label key={text} className="flex cursor-pointer items-start gap-3 text-sm leading-relaxed">
+          <input
+            type="checkbox"
+            checked={ticks[i]}
+            onChange={(e) => setTicks(ticks.map((t, j) => (j === i ? e.target.checked : t)))}
+            className="mt-1 h-5 w-5 flex-none accent-emerald-brand"
+          />
+          <span>{text}</span>
+        </label>
+      ))}
+
+      <div>
+        <p className="mb-1 text-sm">Signature (use your finger or mouse)</p>
+        <SignaturePad onChange={setSignature} />
+      </div>
+
+      {error && (
+        <p className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-800" role="alert">
+          {error}
+        </p>
+      )}
+
+      <button
+        disabled={busy}
+        className="min-h-[48px] rounded-full bg-emerald-brand px-6 py-3 font-medium text-cream disabled:opacity-60"
+      >
+        {busy ? 'Saving…' : 'Sign agreement'}
+      </button>
+    </form>
+  )
+}
+
 export default function SupplierRules() {
-  return <LegalPage doc={RULES} />
+  return (
+    <>
+      <LegalPage doc={RULES} />
+      <SignAgreement />
+    </>
+  )
 }
